@@ -537,10 +537,10 @@
         <div class="contact-grid">
           <div class="contact-channels reveal">
             <div class="channel-card channel-card--email">
-              <a href="mailto:ahmedjulhaji@gmail.com" class="channel-card-link">
+              <a href="#contact" class="channel-card-link" id="emailChannelLink" aria-label="Send direct email">
                 <div>
                   <span class="channel-label">Direct Email</span>
-                  <span class="channel-value">ahmedjulhaji@gmail.com</span>
+                  <span class="channel-value" id="emailChannelValue">Email protected (JS required)</span>
                 </div>
                 <span aria-hidden="true">&nearr;</span>
               </a>
@@ -549,7 +549,7 @@
                 class="copy-email-btn"
                 id="copyEmailBtn"
                 aria-label="Copy email address to clipboard"
-                data-copy="ahmedjulhaji@gmail.com"
+                data-copy=""
               >Copy</button>
             </div>
 
@@ -597,6 +597,7 @@
                   class="form-input"
                   placeholder="Your full name"
                   autocomplete="name"
+                  maxlength="100"
                   required
                   aria-describedby="nameError"
                 />
@@ -612,6 +613,7 @@
                   class="form-input"
                   placeholder="you@example.com"
                   autocomplete="email"
+                  maxlength="254"
                   required
                   aria-describedby="emailError"
                 />
@@ -625,6 +627,7 @@
                   name="message"
                   class="form-input"
                   placeholder="Tell me about your web platform, real-time system, or AutoCAD 2D/3D project..."
+                  maxlength="2000"
                   required
                   aria-describedby="messageError"
                 ></textarea>
@@ -638,7 +641,7 @@
 
               <div class="confirmation-banner" id="confirmationBanner" role="status" aria-live="polite">
                 <span id="confirmationText">Your message has been validated and prepared.</span>
-                <a href="mailto:ahmedjulhaji@gmail.com" id="mailtoDispatch">Open Email App &nearr;</a>
+                <a href="#contact" id="mailtoDispatch">Open Email App &nearr;</a>
               </div>
             </form>
           </div>
@@ -657,7 +660,7 @@
         <a href="#home">Top</a>
         <a href="https://github.com/ahmedjulhaji-stack" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.youtube.com/@Snow_059" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="mailto:ahmedjulhaji@gmail.com">Email</a>
+        <a href="#contact" id="footerEmailLink">Email</a>
       </nav>
     </div>
   </footer>

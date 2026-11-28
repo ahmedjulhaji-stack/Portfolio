@@ -5,11 +5,41 @@
 (() => {
   'use strict';
 
+  const getRecipientEmail = () => {
+    const user = ['ahmed', 'julhaji'].join('');
+    const domain = ['gmail', 'com'].join('.');
+    return `${user}\u0040${domain}`;
+  };
+
   const CONFIG = {
-    recipientEmail: 'ahmedjulhaji@gmail.com',
     backToTopThreshold: 320,
-    emailPattern: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
+    maxMessageLength: 2000,
+    emailPattern: /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/,
     prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  };
+
+  /**
+   * 0. Hydrate Protected Email Elements (anti-scraper)
+   */
+  const initProtectedEmail = () => {
+    const email = getRecipientEmail();
+    const channelLink = document.getElementById('emailChannelLink');
+    const channelValue = document.getElementById('emailChannelValue');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const footerEmailLink = document.getElementById('footerEmailLink');
+
+    if (channelValue) {
+      channelValue.textContent = email;
+    }
+    if (channelLink) {
+      channelLink.href = `mailto:${email}`;
+    }
+    if (copyEmailBtn) {
+      copyEmailBtn.dataset.copy = email;
+    }
+    if (footerEmailLink) {
+      footerEmailLink.href = `mailto:${email}`;
+    }
   };
 
   /**
@@ -204,7 +234,15 @@
       message: {
         input: document.getElementById('contactMessage'),
         error: document.getElementById('messageError'),
-        validate: (val) => (!val ? 'Please enter a message.' : val.length < 10 ? 'Message must be at least 10 characters.' : ''),
+        validate: (val) => (
+          !val
+            ? 'Please enter a message.'
+            : val.length < 10
+              ? 'Message must be at least 10 characters.'
+              : val.length > CONFIG.maxMessageLength
+                ? `Message must not exceed ${CONFIG.maxMessageLength} characters.`
+                : ''
+        ),
       },
     };
 
@@ -247,7 +285,7 @@
         return;
       }
 
-      const name = fields.name.input.value.trim();
+      const name = fields.name.input.value.trim().replace(/[\r\n]+/g, ' ');
       const email = fields.email.input.value.trim();
       const message = fields.message.input.value.trim();
 
@@ -255,7 +293,7 @@
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
 
       if (mailtoLink) {
-        mailtoLink.href = `mailto:${CONFIG.recipientEmail}?subject=${subject}&body=${body}`;
+        mailtoLink.href = `mailto:${getRecipientEmail()}?subject=${subject}&body=${body}`;
       }
 
       if (banner && bannerText) {
@@ -388,6 +426,7 @@
    * Bootstrap Application
    */
   document.addEventListener('DOMContentLoaded', () => {
+    initProtectedEmail();
     initFooterYear();
     initMobileNav();
     initScrollControls();
