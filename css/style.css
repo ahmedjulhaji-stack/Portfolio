@@ -1155,8 +1155,9 @@ html[data-theme="dark"] .work-preview {
   background-color: #0A0A0A;
 }
 
-/* Theme Toggle Button */
-.theme-toggle {
+/* Theme & Language Toggle Buttons */
+.theme-toggle,
+.lang-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1174,7 +1175,15 @@ html[data-theme="dark"] .work-preview {
   flex-shrink: 0;
 }
 
-.theme-toggle:hover {
+.lang-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.theme-toggle:hover,
+.lang-toggle:hover {
   background-color: var(--ink-black);
   color: var(--bg-surface);
   transform: translateY(-1px);
@@ -1210,6 +1219,7 @@ body,
 .filter-pill,
 .back-to-top,
 .theme-toggle,
+.lang-toggle,
 .form-input,
 .confirmation-banner,
 .tech-tag,
@@ -1284,4 +1294,66 @@ body,
   .metrics-bar {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   14. ARABIC & RTL SUPPORT
+   ========================================================================== */
+html[lang="ar"] {
+  --font-display: "IBM Plex Sans Arabic", "Barlow Condensed", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang="ar"] .hero-title {
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .section-title,
+html[lang="ar"] .work-title,
+html[lang="ar"] .edu-degree,
+html[lang="ar"] .skill-card-title,
+html[lang="ar"] .section-index,
+html[lang="ar"] .hero-kicker,
+html[lang="ar"] .toolchain-caption,
+html[lang="ar"] .edu-badge,
+html[lang="ar"] .work-category-badge,
+html[lang="ar"] .metric-label,
+html[lang="ar"] .channel-label,
+html[lang="ar"] .form-label,
+html[lang="ar"] .copy-email-btn {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .scroll-progress-bar {
+  transform-origin: right center;
+}
+
+html[dir="rtl"] .nav-link::after {
+  left: auto;
+  right: 0;
+  transform-origin: right;
+}
+
+html[dir="rtl"] .brand-mark sup {
+  margin-left: 0;
+  margin-right: 2px;
+}
+
+html[dir="rtl"] .channel-card-link:hover {
+  transform: translateX(-4px);
+}
+
+html[dir="rtl"] .spec-val {
+  text-align: left;
+}
+
+html[dir="rtl"] .work-category-badge {
+  left: auto;
+  right: 0.85rem;
+}
+
+html[dir="rtl"] .back-to-top {
+  right: auto;
+  left: clamp(1.15rem, 3vw, 2.25rem);
 }
