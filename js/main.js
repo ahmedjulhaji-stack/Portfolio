@@ -326,54 +326,60 @@
   };
 
   /**
-   * 8. Copy Email to Clipboard
+   * 8. Universal Copy-to-Clipboard for Channel Cards
+   *    Targets every [data-copy] button inside .contact-channels
    */
-  const initCopyEmail = () => {
-    const btn = document.getElementById('copyEmailBtn');
-    if (!btn) return;
+  const initCopyButtons = () => {
+    const buttons = document.querySelectorAll('.contact-channels [data-copy]');
+    if (!buttons.length) return;
 
-    const email        = btn.dataset.email || '';
     const LABEL_DEFAULT = 'Copy';
     const LABEL_COPIED  = 'Copied!';
     const RESET_DELAY   = 2000;
-    let resetTimer = null;
 
-    btn.addEventListener('click', () => {
-      if (resetTimer) return; // debounce during active copy state
+    const activateCopied = (btn, originalLabel) => {
+      btn.textContent = LABEL_COPIED;
+      btn.classList.add('is-copied');
+      btn.setAttribute('aria-label', 'Copied!');
 
-      navigator.clipboard.writeText(email).then(() => {
-        btn.textContent = LABEL_COPIED;
-        btn.classList.add('is-copied');
-        btn.setAttribute('aria-label', 'Email address copied!');
+      setTimeout(() => {
+        btn.textContent = LABEL_DEFAULT;
+        btn.classList.remove('is-copied');
+        btn.setAttribute('aria-label', originalLabel);
+        btn._copyPending = false;
+      }, RESET_DELAY);
+    };
 
-        resetTimer = setTimeout(() => {
-          btn.textContent = LABEL_DEFAULT;
-          btn.classList.remove('is-copied');
-          btn.setAttribute('aria-label', 'Copy email address to clipboard');
-          resetTimer = null;
-        }, RESET_DELAY);
-      }).catch(() => {
-        // Fallback for older browsers / insecure contexts
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = email;
-          ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
+    buttons.forEach((btn) => {
+      const value       = btn.dataset.copy || '';
+      const originalLabel = btn.getAttribute('aria-label') || 'Copy to clipboard';
+      btn._copyPending  = false;
 
-          btn.textContent = LABEL_COPIED;
-          btn.classList.add('is-copied');
-          btn.setAttribute('aria-label', 'Email address copied!');
+      btn.addEventListener('click', () => {
+        if (btn._copyPending) return; // debounce
+        btn._copyPending = true;
 
-          resetTimer = setTimeout(() => {
-            btn.textContent = LABEL_DEFAULT;
-            btn.classList.remove('is-copied');
-            btn.setAttribute('aria-label', 'Copy email address to clipboard');
-            resetTimer = null;
-          }, RESET_DELAY);
-        } catch (_) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value)
+            .then(() => activateCopied(btn, originalLabel))
+            .catch(() => {
+              btn._copyPending = false;
+            });
+        } else {
+          // Fallback: textarea + execCommand for older / non-secure contexts
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = value;
+            ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            activateCopied(btn, originalLabel);
+          } catch (_) {
+            btn._copyPending = false;
+          }
+        }
       });
     });
   };
@@ -389,6 +395,6 @@
     initObservers();
     initContactForm();
     initThemeToggle();
-    initCopyEmail();
+    initCopyButtons();
   });
 })();
