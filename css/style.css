@@ -936,31 +936,6 @@ button {
   pointer-events: none;
 }
 
-
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-ink);
-  border-radius: var(--radius-card);
-  padding: 1.35rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  transition:
-    transform 0.25s var(--ease-editorial),
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.channel-card:hover {
-  transform: translateX(4px);
-  background-color: var(--ink-black);
-  color: var(--bg-surface);
-}
-
-.channel-card:hover .channel-label {
-  color: rgba(255, 255, 255, 0.72);
-}
-
 .channel-label {
   display: block;
   font-family: var(--font-mono);
@@ -1198,7 +1173,9 @@ body,
 .work-card,
 .skill-card,
 .form-card,
-.channel-card,
+.channel-card--email,
+.channel-card-link,
+.copy-email-btn,
 .filter-pill,
 .back-to-top,
 .theme-toggle,
@@ -1246,7 +1223,7 @@ body,
 }
 
 /* ==========================================================================
-   12. RESPONSIVE BREAKPOINTS
+   13. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 960px) {
   .about-grid,
