@@ -326,6 +326,59 @@
   };
 
   /**
+   * 8. Copy Email to Clipboard
+   */
+  const initCopyEmail = () => {
+    const btn = document.getElementById('copyEmailBtn');
+    if (!btn) return;
+
+    const email        = btn.dataset.email || '';
+    const LABEL_DEFAULT = 'Copy';
+    const LABEL_COPIED  = 'Copied!';
+    const RESET_DELAY   = 2000;
+    let resetTimer = null;
+
+    btn.addEventListener('click', () => {
+      if (resetTimer) return; // debounce during active copy state
+
+      navigator.clipboard.writeText(email).then(() => {
+        btn.textContent = LABEL_COPIED;
+        btn.classList.add('is-copied');
+        btn.setAttribute('aria-label', 'Email address copied!');
+
+        resetTimer = setTimeout(() => {
+          btn.textContent = LABEL_DEFAULT;
+          btn.classList.remove('is-copied');
+          btn.setAttribute('aria-label', 'Copy email address to clipboard');
+          resetTimer = null;
+        }, RESET_DELAY);
+      }).catch(() => {
+        // Fallback for older browsers / insecure contexts
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+
+          btn.textContent = LABEL_COPIED;
+          btn.classList.add('is-copied');
+          btn.setAttribute('aria-label', 'Email address copied!');
+
+          resetTimer = setTimeout(() => {
+            btn.textContent = LABEL_DEFAULT;
+            btn.classList.remove('is-copied');
+            btn.setAttribute('aria-label', 'Copy email address to clipboard');
+            resetTimer = null;
+          }, RESET_DELAY);
+        } catch (_) {}
+      });
+    });
+  };
+
+  /**
    * Bootstrap Application
    */
   document.addEventListener('DOMContentLoaded', () => {
@@ -336,5 +389,6 @@
     initObservers();
     initContactForm();
     initThemeToggle();
+    initCopyEmail();
   });
 })();
