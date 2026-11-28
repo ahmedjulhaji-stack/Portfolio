@@ -629,9 +629,12 @@
                   placeholder="Tell me about your web platform, real-time system, or AutoCAD 2D/3D project..."
                   maxlength="2000"
                   required
-                  aria-describedby="messageError"
+                  aria-describedby="messageError messageCounter"
                 ></textarea>
-                <span class="field-error" id="messageError" role="alert"></span>
+                <div class="field-meta">
+                  <span class="field-error" id="messageError" role="alert"></span>
+                  <span class="char-counter" id="messageCounter" aria-live="polite">0 / 2000 &bull; 2000 left</span>
+                </div>
               </div>
 
               <button type="submit" class="pill-btn pill-btn--lg">

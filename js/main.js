@@ -249,6 +249,17 @@
     const banner = document.getElementById('confirmationBanner');
     const bannerText = document.getElementById('confirmationText');
     const mailtoLink = document.getElementById('mailtoDispatch');
+    const messageCounter = document.getElementById('messageCounter');
+
+    const updateMessageCounter = () => {
+      if (!messageCounter || !fields.message.input) return;
+      const used = fields.message.input.value.length;
+      const remaining = Math.max(0, CONFIG.maxMessageLength - used);
+
+      messageCounter.textContent = `${used} / ${CONFIG.maxMessageLength} \u2022 ${remaining} left`;
+      messageCounter.classList.toggle('is-near-limit', remaining <= 100 && remaining > 0);
+      messageCounter.classList.toggle('is-at-limit', remaining === 0);
+    };
 
     const validateField = ({ input, error, validate }) => {
       const message = validate(input.value.trim());
@@ -268,8 +279,15 @@
     };
 
     Object.values(fields).forEach((field) => {
-      field.input.addEventListener('input', () => validateField(field));
+      field.input.addEventListener('input', () => {
+        validateField(field);
+        if (field === fields.message) {
+          updateMessageCounter();
+        }
+      });
     });
+
+    updateMessageCounter();
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -302,6 +320,7 @@
       }
 
       form.reset();
+      updateMessageCounter();
       Object.values(fields).forEach(({ input }) => input.classList.remove('is-valid', 'is-invalid'));
     });
   };
