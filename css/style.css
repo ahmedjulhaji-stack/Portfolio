@@ -8,7 +8,7 @@
   --bg-muted: #EBEBEB;
   --ink-black: #0A0A0A;
   --ink-slate: #4A4A4A;
-  --ink-subtle: #737373;
+  --ink-subtle: #666666;
   --ink-danger: #B91C1C;
   --bg-danger: #FEF2F2;
   --border-ink: #0A0A0A;
@@ -204,6 +204,8 @@ button {
   display: inline-flex;
   align-items: flex-start;
   line-height: 1;
+  direction: ltr;
+  flex-shrink: 0;
 }
 
 .brand-mark sup {
@@ -326,6 +328,11 @@ button {
   display: block;
   opacity: 1;
   transform: translateY(0);
+  box-shadow: 0 22px 44px rgba(10, 10, 10, 0.18);
+}
+
+html[data-theme="dark"] .mobile-drawer.open {
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
 }
 
 .mobile-drawer-list {
@@ -372,8 +379,11 @@ button {
 
 .hero-kicker {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 0.55rem;
+  row-gap: 0.15rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.14em;
@@ -384,6 +394,11 @@ button {
   border-radius: var(--radius-pill);
   padding: 0.38rem 0.95rem;
   margin-bottom: 1.35rem;
+}
+
+/* Coordinates and place names must never break mid-token on narrow screens */
+.hero-kicker > span {
+  white-space: nowrap;
 }
 
 .hero-title {
@@ -434,6 +449,7 @@ button {
 .tool-mark {
   font-family: var(--font-display);
   font-weight: 700;
+  direction: ltr;
   font-size: 1.18rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1117,7 +1133,7 @@ html[data-theme="dark"] {
   --bg-muted:        #1F1F1F;
   --ink-black:       #F0F0F0;
   --ink-slate:       #A8A8A8;
-  --ink-subtle:      #6B6B6B;
+  --ink-subtle:      #9C9C9C;
   --ink-danger:      #F87171;
   --bg-danger:       #2D1515;
   --border-ink:      #F0F0F0;
@@ -1194,6 +1210,7 @@ html[data-theme="dark"] .work-preview {
 }
 
 /* Keep hidden SVG truly invisible */
+.mobile-toggle svg[hidden],
 .theme-toggle svg[hidden] {
   display: none;
 }
@@ -1278,11 +1295,22 @@ body,
   }
 }
 
-@media (max-width: 720px) {
-  .nav-links,
+/* Tablet: GitHub link + CTA crowd the bar before the mobile menu kicks in */
+@media (max-width: 880px) {
   .nav-meta-link,
   .nav-right .pill-btn {
     display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+
+  /* The hidden nav list still contributes flex gap — drop it so the brand never wraps */
+  .nav-left {
+    gap: 0;
   }
 
   .mobile-toggle {
@@ -1296,6 +1324,41 @@ body,
   }
 }
 
+/* Never let the mobile drawer leak into the desktop layout after a resize */
+@media (min-width: 721px) {
+  .mobile-drawer,
+  .mobile-drawer.open {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-inner,
+  .nav-right {
+    gap: 0.5rem;
+  }
+
+  .brand-mark {
+    font-size: 1.26rem;
+  }
+
+  .hero-kicker {
+    gap: 0.4rem;
+    padding: 0.34rem 0.75rem;
+  }
+}
+
+/* Narrowest phones: the longer Arabic wordmark would collide with the controls */
+@media (max-width: 340px) {
+  html[lang="ar"] .brand-mark {
+    font-size: 1rem;
+  }
+
+  .hero-kicker > span[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    14. ARABIC & RTL SUPPORT
    ========================================================================== */
@@ -1305,8 +1368,22 @@ html[lang="ar"] {
 }
 
 html[lang="ar"] .hero-title {
-  line-height: 1.15;
+  line-height: 1.28;
   letter-spacing: 0;
+}
+
+/* Arabic glyphs need more vertical room than the tight Latin display leading */
+html[lang="ar"] .section-title {
+  line-height: 1.32;
+}
+
+html[lang="ar"] .work-title,
+html[lang="ar"] .edu-degree {
+  line-height: 1.45;
+}
+
+html[lang="ar"] .skill-card-title {
+  line-height: 1.35;
 }
 
 html[lang="ar"] .section-title,

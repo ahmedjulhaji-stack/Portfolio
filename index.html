@@ -41,10 +41,8 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
 
-  <!-- Anti-FOUC: apply stored theme & language before first paint -->
-  <script>
-    (function(){try{var t=localStorage.getItem('ak-portfolio-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}var l=localStorage.getItem('ak-portfolio-lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();
-  </script>
+  <!-- Anti-FOUC: apply stored theme & language before first paint (external to satisfy CSP) -->
+  <script src="js/theme-init.js"></script>
 
   <!-- Structured Data (JSON-LD) for Search Engines -->
   <script type="application/ld+json">
@@ -146,6 +144,7 @@
           aria-expanded="false"
           aria-controls="mobileDrawer"
           aria-label="Toggle Navigation Menu"
+          data-i18n-aria-label="nav.menu"
         >
           <svg id="menuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="7" x2="21" y2="7" />
@@ -298,11 +297,11 @@
             <h2 class="section-title" id="workTitle" data-i18n="work.title">Featured Work</h2>
           </header>
 
-          <div class="filter-pills" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all" data-i18n="work.filter.all">All</button>
-            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web" data-i18n="work.filter.web">Web Development</button>
-            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="cad" data-i18n="work.filter.cad">AutoCAD 2D/3D</button>
-            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="game" data-i18n="work.filter.game">Game Dev</button>
+          <div class="filter-pills" role="group" aria-label="Filter projects by category" data-i18n-aria-label="work.filterLabel">
+            <button type="button" class="filter-pill active" aria-pressed="true" data-filter="all" data-i18n="work.filter.all">All</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-filter="web" data-i18n="work.filter.web">Web Development</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-filter="cad" data-i18n="work.filter.cad">AutoCAD 2D/3D</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-filter="game" data-i18n="work.filter.game">Game Dev</button>
           </div>
         </div>
 
@@ -546,7 +545,7 @@
         <div class="contact-grid">
           <div class="contact-channels reveal">
             <div class="channel-card channel-card--email">
-              <a href="#contact" class="channel-card-link" id="emailChannelLink" aria-label="Send direct email">
+              <a href="#contact" class="channel-card-link" id="emailChannelLink">
                 <div>
                   <span class="channel-label" data-i18n="contact.ch.email">Direct Email</span>
                   <span class="channel-value" id="emailChannelValue" dir="ltr">Email protected (JS required)</span>
@@ -558,6 +557,7 @@
                 class="copy-email-btn"
                 id="copyEmailBtn"
                 aria-label="Copy email address to clipboard"
+                data-i18n-aria-label="contact.copyEmailAria"
                 data-copy=""
                 data-i18n="contact.copy"
               >Copy</button>
@@ -575,6 +575,7 @@
                 type="button"
                 class="copy-email-btn"
                 aria-label="Copy GitHub URL to clipboard"
+                data-i18n-aria-label="contact.copyGithubAria"
                 data-copy="github.com/ahmedjulhaji-stack"
                 data-i18n="contact.copy"
               >Copy</button>
@@ -592,6 +593,7 @@
                 type="button"
                 class="copy-email-btn"
                 aria-label="Copy YouTube URL to clipboard"
+                data-i18n-aria-label="contact.copyYoutubeAria"
                 data-copy="youtube.com/@Snow_059"
                 data-i18n="contact.copy"
               >Copy</button>

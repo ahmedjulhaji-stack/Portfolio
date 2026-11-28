@@ -30,6 +30,7 @@
       'nav.skills': 'Skills',
       'nav.contact': 'Contact',
       'nav.cta': 'Get In Touch',
+      'nav.menu': 'Toggle Navigation Menu',
       'hero.location': 'Kirkuk, Iraq',
       'hero.title1': 'Engineering Ideas That',
       'hero.title2': 'Start With Precision.',
@@ -69,6 +70,7 @@
       'work.filter.web': 'Web Development',
       'work.filter.cad': 'AutoCAD 2D/3D',
       'work.filter.game': 'Game Dev',
+      'work.filterLabel': 'Filter projects by category',
       'work.p1.badge': 'Web Development',
       'work.p1.title': 'Academic File Repository Platform',
       'work.p1.desc': 'Full-stack student resource portal built with HTML5, Vanilla CSS3, JavaScript, and Firebase Firestore featuring role-based admin controls, live academic timetables, and CSP/HSTS security hardening.',
@@ -95,6 +97,9 @@
       'contact.ch.youtube': 'YouTube Showcase',
       'contact.copy': 'Copy',
       'contact.copied': 'Copied!',
+      'contact.copyEmailAria': 'Copy email address to clipboard',
+      'contact.copyGithubAria': 'Copy GitHub URL to clipboard',
+      'contact.copyYoutubeAria': 'Copy YouTube URL to clipboard',
       'form.name': 'Name',
       'form.namePlaceholder': 'Your full name',
       'form.email': 'Email',
@@ -127,6 +132,7 @@
       'nav.skills': 'المهارات',
       'nav.contact': 'تواصل معي',
       'nav.cta': 'تواصل معي',
+      'nav.menu': 'فتح قائمة التنقل',
       'hero.location': 'كركوك، العراق',
       'hero.title1': 'أفكار هندسية',
       'hero.title2': 'تبدأ بالدقة والإتقان.',
@@ -166,6 +172,7 @@
       'work.filter.web': 'تطوير الويب',
       'work.filter.cad': 'AutoCAD 2D/3D',
       'work.filter.game': 'تطوير الألعاب',
+      'work.filterLabel': 'تصفية المشاريع حسب الفئة',
       'work.p1.badge': 'تطوير الويب',
       'work.p1.title': 'منصة مستودع الملفات الأكاديمية',
       'work.p1.desc': 'بوابة موارد طلابية متكاملة مبنية بـ HTML5 و Vanilla CSS3 و JavaScript و Firebase Firestore، تتضمن لوحة تحكم بصلاحيات المشرفين وجداول دراسية حية وتحصيناً أمنياً عبر CSP/HSTS.',
@@ -192,6 +199,9 @@
       'contact.ch.youtube': 'قناة YouTube',
       'contact.copy': 'نسخ',
       'contact.copied': 'تم النسخ!',
+      'contact.copyEmailAria': 'نسخ البريد الإلكتروني',
+      'contact.copyGithubAria': 'نسخ رابط GitHub',
+      'contact.copyYoutubeAria': 'نسخ رابط YouTube',
       'form.name': 'الاسم',
       'form.namePlaceholder': 'الاسم الكامل',
       'form.email': 'البريد الإلكتروني',
@@ -277,8 +287,8 @@
       toggleBtn.setAttribute('aria-expanded', String(isOpen));
       drawer.classList.toggle('open', isOpen);
       if (iconOpen && iconClose) {
-        iconOpen.hidden = isOpen;
-        iconClose.hidden = !isOpen;
+        iconOpen.toggleAttribute('hidden', isOpen);
+        iconClose.toggleAttribute('hidden', !isOpen);
       }
     };
 
@@ -297,6 +307,13 @@
         toggleBtn.focus();
       }
     });
+
+    const desktopQuery = window.matchMedia('(min-width: 721px)');
+    const closeOnDesktop = (event) => {
+      if (event.matches) setMenuState(false);
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', closeOnDesktop);
+    else if (desktopQuery.addListener) desktopQuery.addListener(closeOnDesktop);
   };
 
   /**
@@ -359,7 +376,7 @@
         filterButtons.forEach((btn) => {
           const isActive = btn === button;
           btn.classList.toggle('active', isActive);
-          btn.setAttribute('aria-selected', String(isActive));
+          btn.setAttribute('aria-pressed', String(isActive));
         });
 
         projectCards.forEach((card) => {
@@ -571,8 +588,8 @@
       if (metaTheme) metaTheme.setAttribute('content', isDark ? DARK_META : LIGHT_META);
 
       if (iconSun && iconMoon) {
-        iconSun.hidden  = !isDark;
-        iconMoon.hidden =  isDark;
+        iconSun.toggleAttribute('hidden', !isDark);
+        iconMoon.toggleAttribute('hidden', isDark);
       }
 
       toggleBtn.setAttribute('aria-label', isDark ? t('theme.toLight') : t('theme.toDark'));
@@ -629,7 +646,8 @@
       setTimeout(() => {
         btn.textContent = t('contact.copy');
         btn.classList.remove('is-copied');
-        btn.setAttribute('aria-label', originalLabel);
+        const ariaKey = btn.dataset.i18nAriaLabel;
+        btn.setAttribute('aria-label', ariaKey ? t(ariaKey) : originalLabel);
         btn._copyPending = false;
       }, RESET_DELAY);
     };
@@ -692,6 +710,13 @@
         const key = el.dataset.i18nPlaceholder;
         if (key) {
           el.setAttribute('placeholder', t(key));
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+        const key = el.dataset.i18nAriaLabel;
+        if (key) {
+          el.setAttribute('aria-label', t(key));
         }
       });
 
